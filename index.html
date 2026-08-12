@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banging Bowls | Big flavor. One bowl.</title>
+<meta name="description" content="Banging Bowls serves hot rice bowls stacked with bold protein and fresh crunch. Pickup and delivery.">
+<meta property="og:title" content="Banging Bowls">
+<meta property="og:description" content="Hot rice, bold protein, fresh crunch. Stacked in one bowl and served fast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F7F2EA;
+    --paper-deep: #EDE4D6;
+    --ink: #191410;
+    --ink-soft: #4A423A;
+    --chili: #EA4B1D;
+    --chili-dark: #C93A12;
+    --basil: #3E6B3E;
+    --line: rgba(25, 20, 16, 0.14);
+    --white-line: rgba(255, 255, 255, 0.22);
+    --shadow: 0 24px 60px rgba(25, 20, 16, 0.18);
+    --radius: 18px;
+    --font-display: "Anton", "Arial Black", sans-serif;
+    --font-body: "Manrope", system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  a { color: inherit; }
+
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .topbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: var(--paper); text-decoration: none; }
+  .topbar a:hover { color: #FFB08C; }
+  .topbar .dot { color: var(--chili); }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(247, 242, 234, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-decoration: none;
+    line-height: 1;
+  }
+  .wordmark svg { width: 30px; height: 30px; flex-shrink: 0; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink-soft);
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-links a:hover { color: var(--ink); border-color: var(--chili); }
+
+  .btn {
+    display: inline-block;
+    background: var(--chili);
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 2px solid var(--chili);
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--chili-dark); border-color: var(--chili-dark); }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 3px solid var(--basil); outline-offset: 2px; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn-light {
+    background: var(--paper);
+    color: var(--ink);
+    border-color: var(--paper);
+  }
+  .btn-light:hover { background: #fff; border-color: #fff; }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 88px; overflow: hidden; }
+  .hero .container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chili);
+    background: rgba(234, 75, 29, 0.1);
+    border: 1px solid rgba(234, 75, 29, 0.28);
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(56px, 8vw, 104px);
+    line-height: 0.94;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    margin-bottom: 24px;
+  }
+  h1 .accent { color: var(--chili); }
+  .hero p.lede {
+    font-size: 19px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-photo { position: relative; }
+  .hero-photo img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transform: rotate(1.5deg);
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+  }
+  .hero-stamp {
+    position: absolute;
+    bottom: -18px;
+    left: -18px;
+    background: var(--basil);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    border-radius: 12px;
+    transform: rotate(-3deg);
+    box-shadow: 0 10px 26px rgba(62, 107, 62, 0.4);
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+    padding: 16px 0;
+    border-top: 3px solid var(--chili);
+    border-bottom: 3px solid var(--chili);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 48px;
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    animation: scroll-x 26s linear infinite;
+    width: max-content;
+  }
+  .marquee-track span { color: var(--chili); }
+  @keyframes scroll-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; flex-wrap: wrap; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* ---------- Section base ---------- */
+  section { padding: 88px 0; }
+  .section-head { max-width: 640px; margin-bottom: 48px; }
+  .kicker {
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--chili);
+    margin-bottom: 12px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .section-head p { color: var(--ink-soft); font-size: 17px; font-weight: 500; }
+
+  /* ---------- Menu ---------- */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+  .dish {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+  .dish:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(25, 20, 16, 0.14); }
+  .dish img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--paper-deep);
+  }
+  .dish-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .dish-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .dish h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 21px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .price {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--chili);
+    white-space: nowrap;
+  }
+  .dish p { color: var(--ink-soft); font-size: 14.5px; font-weight: 500; flex: 1; }
+  .dish .tag {
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--basil);
+    border: 1px solid rgba(62, 107, 62, 0.4);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin-top: 2px;
+  }
+  .menu-note { margin-top: 26px; font-size: 14px; color: var(--ink-soft); font-weight: 600; }
+  .menu-note a { color: var(--chili); font-weight: 800; }
+
+  /* ---------- Build your own ---------- */
+  .builder {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 26px;
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .builder::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 75, 29, 0.35), transparent 65%);
+    top: -140px;
+    right: -120px;
+    pointer-events: none;
+  }
+  .builder .kicker { color: #FFB08C; }
+  .builder h2 { color: var(--paper); }
+  .builder .section-head p { color: rgba(247, 242, 234, 0.72); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    position: relative;
+  }
+  .step {
+    border: 1px solid var(--white-line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .step .num {
+    font-family: var(--font-display);
+    font-size: 34px;
+    color: var(--chili);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .step p { color: rgba(247, 242, 234, 0.7); font-size: 14.5px; font-weight: 500; }
+  .builder .cta-row { margin-top: 36px; }
+
+  /* ---------- Visit ---------- */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .info-block { margin-bottom: 26px; }
+  .info-block h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 19px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+  .info-block p, .info-block li { color: var(--ink-soft); font-weight: 500; font-size: 15.5px; }
+  .info-block ul { list-style: none; }
+  .info-block li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .info-block li b { color: var(--ink); }
+  .info-block a { color: var(--chili); font-weight: 800; text-decoration: none; }
+  .info-block a:hover { text-decoration: underline; }
+  .visit-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 34px;
+    box-shadow: 0 14px 40px rgba(25, 20, 16, 0.08);
+  }
+  .visit-card h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 22px; margin-bottom: 16px; }
+  .visit-card p { color: var(--ink-soft); font-weight: 500; margin-bottom: 18px; }
+  .visit-card .btn { width: 100%; text-align: center; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: rgba(247, 242, 234, 0.7);
+    padding: 40px 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  footer .wordmark { color: var(--paper); font-size: 18px; }
+  footer .wordmark svg { width: 24px; height: 24px; }
+
+  /* ---------- Reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1024px) {
+    .menu-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .hero .container { grid-template-columns: 1fr; gap: 40px; }
+    .hero-photo img { height: 380px; }
+    .visit-grid { grid-template-columns: 1fr; gap: 40px; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      background: var(--paper);
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 12px 24px 20px;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 24px 40px rgba(25, 20, 16, 0.12);
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 1px solid var(--line); }
+    .nav-links a { display: block; padding: 14px 0; font-size: 16px; }
+    .nav-links .btn { margin-top: 14px; text-align: center; }
+    .nav-toggle { display: block; }
+  }
+  @media (max-width: 560px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .builder { padding: 44px 24px; }
+    .hero { padding: 48px 0 64px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span><span class="dot">●</span> Open daily 11am to 9pm</span>
+      <!-- DRAFT: swap in the real phone number -->
+      <a href="tel:+15550100100">(555) 010-0100</a>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="container">
+      <a class="wordmark" href="#top" aria-label="Banging Bowls home">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 13h24a12 12 0 0 1-24 0Z" fill="#EA4B1D"/>
+          <path d="M9 9a7 7 0 0 1 14 0" stroke="#191410" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 17c0 1.4.5 2.2 1.5 2.6 1 .4 1.5.9 1.5 1.9" stroke="#F7F2EA" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 5v3M11 7l1.5 2.5M21 7l-1.5 2.5" stroke="#F7F2EA" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Banging Bowls
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#builder">Build your own</a></li>
+        <li><a href="#visit">Hours</a></li>
+        <!-- DRAFT: link to real online ordering when live -->
+        <li><a class="btn" href="tel:+15550100100">Order pickup</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <span class="eyebrow">Fresh fire. Big flavor. One bowl.</span>
+          <h1>Bowls<br>that <span class="accent">hit</span>.</h1>
+          <p class="lede">Hot rice, bold protein, fresh crunch. Every bowl is stacked to order and served fast, so the flavor lands while it is still loud.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#menu">See the menu</a>
+            <a class="btn btn-outline" href="#builder">Build your own</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="img/hero.jpg" alt="A Hawaiian poke bowl stacked with marinated steak, rice, and fresh toppings" width="1600" height="1205">
+          <span class="hero-stamp">Stacked fresh. Served fast.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Chicken</span> Steak <span>Salmon</span> Tofu <span>Carnitas</span> Shrimp <span>Chicken</span> Steak <span>Salmon</span> Tofu <span>Carnitas</span> Shrimp
+      </div>
+    </div>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">The lineup</span>
+          <h2>Signature bowls</h2>
+          <p>Four house stacks, built on hot rice with house sauces and fresh crunch on top.</p>
+        </div>
+        <div class="menu-grid">
+          <article class="dish reveal">
+            <img src="img/bowl-chicken.jpg" alt="Teriyaki chicken rice bowl with charred broccoli and sesame" loading="lazy">
+            <div class="dish-body">
+              <div class="dish-top"><h3>The Original Bang</h3><span class="price">$13.50</span></div>
+              <p>Grilled chicken, charred corn salsa, avocado crema, crispy onions over jasmine rice.</p>
+              <span class="tag">Best seller</span>
+            </div>
+          </article>
+          <article class="dish reveal">
+            <img src="img/bowl-poke.jpg" alt="Salmon and tuna poke bowl with edamame and spicy mayo" loading="lazy">
+            <div class="dish-body">
+              <div class="dish-top"><h3>Poke Ya Later</h3><span class="price">$15.75</span></div>
+              <p>Salmon and tuna, sushi rice, edamame, pickled ginger, furikake, spicy mayo.</p>
+              <span class="tag">Fresh</span>
+            </div>
+          </article>
+          <article class="dish reveal">
+            <img src="img/bowl-carnitas.jpg" alt="Burrito bowl with braised meat, rice, pico de gallo and cheese" loading="lazy">
+            <div class="dish-body">
+              <div class="dish-top"><h3>Carnitas Crush</h3><span class="price">$14.25</span></div>
+              <p>Slow-braised carnitas, cilantro lime rice, pico de gallo, cotija, chipotle crema.</p>
+              <span class="tag">Smoky</span>
+            </div>
+          </article>
+          <article class="dish reveal">
+            <img src="img/bowl-green.jpg" alt="Crispy tofu rice bowl with wasabi soy sauce and fresh vegetables" loading="lazy">
+            <div class="dish-body">
+              <div class="dish-top"><h3>Green Machine</h3><span class="price">$12.75</span></div>
+              <p>Crispy tofu, wasabi soy glaze, greens, avocado, sesame, over brown rice.</p>
+              <span class="tag">Plant power</span>
+            </div>
+          </article>
+        </div>
+        <p class="menu-note reveal">Not feeling one of the four? Stack it your way with the <a href="#builder">bowl builder</a>.</p>
+      </div>
+    </section>
+
+    <section id="builder">
+      <div class="container">
+        <div class="builder reveal">
+          <div class="section-head">
+            <span class="kicker">Your bowl, your rules</span>
+            <h2>Build your own</h2>
+            <p>Pick a base, stack a protein, then load it up. That is the whole science.</p>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <span class="num">01</span>
+              <h3>Pick a base</h3>
+              <p>Jasmine rice, brown rice, sushi rice, or fresh greens.</p>
+            </div>
+            <div class="step">
+              <span class="num">02</span>
+              <h3>Stack a protein</h3>
+              <p>Grilled chicken, steak, salmon, tofu, or carnitas. Add shrimp if you are hungry.</p>
+            </div>
+            <div class="step">
+              <span class="num">03</span>
+              <h3>Load it up</h3>
+              <p>House sauces, fresh salsas, pickles, crunch. Go heavy on the good stuff.</p>
+            </div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-light" href="tel:+15550100100">Order pickup</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Come through</span>
+          <h2>Hours &amp; location</h2>
+          <p>Hot bowls all day, every day.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="reveal">
+            <div class="info-block">
+              <h3>Hours</h3>
+              <ul>
+                <li><span>Monday to Friday</span><b>11:00am - 9:00pm</b></li>
+                <li><span>Saturday</span><b>11:00am - 10:00pm</b></li>
+                <li><span>Sunday</span><b>11:00am - 8:00pm</b></li>
+              </ul>
+            </div>
+            <div class="info-block">
+              <h3>Find us</h3>
+              <!-- DRAFT: replace with the real address -->
+              <p>123 Main Street<br>Your City, ST 00000</p>
+            </div>
+            <div class="info-block">
+              <h3>Call ahead</h3>
+              <!-- DRAFT: replace with the real number -->
+              <p><a href="tel:+15550100100">(555) 010-0100</a></p>
+            </div>
+          </div>
+          <div class="visit-card reveal">
+            <h3>Pickup in 15</h3>
+            <p>Call your order in and it will be hot and waiting at the counter. Big orders welcome, catering available.</p>
+            <a class="btn" href="tel:+15550100100">Call to order</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a class="wordmark" href="#top">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M4 13h24a12 12 0 0 1-24 0Z" fill="#EA4B1D"/>
+          <path d="M9 9a7 7 0 0 1 14 0" stroke="#F7F2EA" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M13 17c0 1.4.5 2.2 1.5 2.6 1 .4 1.5.9 1.5 1.9" stroke="#191410" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 5v3M11 7l1.5 2.5M21 7l-1.5 2.5" stroke="#F7F2EA" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        Banging Bowls
+      </a>
+      <span>Big flavor, stacked fresh. © 2026 Banging Bowls.</span>
+    </div>
+  </footer>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
